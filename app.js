@@ -9,8 +9,21 @@ var usersRouter = require('./routes/users');
 var tasksRouter = require('./routes/tasks');
 var goalsRouter = require('./routes/goals');
 
+const connectDB = require('./config/db');
 var app = express();
 
+async function initializeDatabase() {
+    try {
+        if (process.env.DATABASE === 'MONGODB') {
+            await connectDB();
+            console.log("MongoDB conectado");
+        }  
+    } catch (error) {
+        console.error("Error inicializando base de datos:", error);
+    }
+}
+
+initializeDatabase();
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
